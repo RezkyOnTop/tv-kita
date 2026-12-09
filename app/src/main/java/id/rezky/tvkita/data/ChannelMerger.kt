@@ -7,16 +7,29 @@ object ChannelMerger {
         remotes: List<RemoteChannel>,
         maxBackups: Int = 5
     ): List<Channel> = base.map { channel ->
-        val discovered = remotes
-            .filter { ChannelName.matches(channel, it) }
-            .map { it.url }
-            .filter { it != channel.url }
+        val matched = remotes.filter { ChannelName.matches(channel, it) }
+        val discovered = matched.map { it.url }.filter { it != channel.url }
 
-        val backups = (channel.backups + discovered)
+        val backups = (discovered + channel.backups)
             .distinct()
             .filter { it != channel.url }
             .take(maxBackups)
 
-        if (backups == channel.backups) channel else channel.copy(backups = backups)
+        val headers = buildMap {
+            channel.backupHeaders.forEach { (url, value) ->
+                if (url in backups) put(url, value)
+            }
+            matched.forEach { remote ->
+                if (remote.url in backups && remote.headers.isNotEmpty()) {
+                    put(remote.url, remote.headers)
+                }
+            }
+        }
+
+        if (backups == channel.backups && headers == channel.backupHeaders) {
+            channel
+        } else {
+            channel.copy(backups = backups, backupHeaders = headers)
+        }
     }
 }

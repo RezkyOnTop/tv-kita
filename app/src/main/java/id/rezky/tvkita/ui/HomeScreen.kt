@@ -3,6 +3,7 @@ package id.rezky.tvkita.ui
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -38,6 +39,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,8 +57,10 @@ fun HomeScreen(
 ) {
     val firstCard = remember { FocusRequester() }
 
-    LaunchedEffect(Unit) {
-        runCatching { firstCard.requestFocus() }
+    LaunchedEffect(state.sections.isNotEmpty()) {
+        if (state.sections.isNotEmpty()) {
+            runCatching { firstCard.requestFocus() }
+        }
     }
 
     Column(
@@ -77,7 +82,7 @@ fun HomeScreen(
             )
             Spacer(Modifier.width(16.dp))
             Text(
-                text = "Tekan lama kartu untuk favorit",
+                text = "Tekan ★ pada kartu untuk favorit",
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
                 fontSize = 14.sp
             )
@@ -128,10 +133,11 @@ fun HomeScreen(
                         itemsIndexed(section.channels, key = { _, channel -> channel.id }) { index, channel ->
                             ChannelCard(
                                 channel = channel,
+                                isFavorite = channel.id in state.favorites,
                                 focusedFirst = sectionIndex == 0 && index == 0,
                                 firstCard = firstCard,
                                 onClick = { onChannelClick(channel) },
-                                onLongClick = { onToggleFavorite(channel.id) }
+                                onToggleFavorite = { onToggleFavorite(channel.id) }
                             )
                         }
                     }
@@ -145,10 +151,11 @@ fun HomeScreen(
 @Composable
 private fun ChannelCard(
     channel: Channel,
+    isFavorite: Boolean,
     focusedFirst: Boolean,
     firstCard: FocusRequester,
     onClick: () -> Unit,
-    onLongClick: () -> Unit
+    onToggleFavorite: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
@@ -166,14 +173,14 @@ private fun ChannelCard(
                 scaleY = scale
             }
             .then(if (focusedFirst) Modifier.focusRequester(firstCard) else Modifier)
-            .onFocusChanged { focused = it.isFocused }
+            .onFocusChanged { focused = it.hasFocus }
             .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
             .border(borderWidth, borderColor, RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick,
-                onLongClick = onLongClick
+                onLongClick = onToggleFavorite
             )
             .padding(14.dp),
         contentAlignment = Alignment.Center
@@ -188,16 +195,39 @@ private fun ChannelCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            if (channel.name.length > 0) {
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = channel.group,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = channel.group,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                fontSize = 12.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .size(30.dp)
+                .semantics {
+                    contentDescription = if (isFavorite) {
+                        "Hapus ${channel.name} dari favorit"
+                    } else {
+                        "Tambah ${channel.name} ke favorit"
+                    }
+                }
+                .clickable { onToggleFavorite() },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = if (isFavorite) "★" else "☆",
+                color = if (isFavorite) {
+                    MaterialTheme.colorScheme.secondary
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
+                },
+                fontSize = 18.sp
+            )
         }
     }
 }

@@ -9,12 +9,19 @@ class ChannelRepository(
 ) {
 
     suspend fun loadInitial(): List<Channel> {
-        val cached = cacheGet()
-        if (cached != null) {
-            val decoded = runCatching { ChannelJson.decode(cached) }.getOrNull()
-            if (!decoded.isNullOrEmpty()) return decoded
+        val bundled = runCatching { ChannelJson.decode(bundledLoader()) }.getOrNull()
+        val cached = cacheGet()?.let { runCatching { ChannelJson.decode(it) }.getOrNull() }
+
+        if (bundled.isNullOrEmpty()) return cached.orEmpty()
+        if (cached.isNullOrEmpty()) return bundled
+
+        val cachedById = cached.associateBy { it.id }
+        return bundled.map { base ->
+            val old = cachedById[base.id] ?: return@map base
+            val backups = old.backups.filter { it != base.url }.distinct()
+            val headers = old.backupHeaders.filterKeys { it in backups }
+            base.copy(backups = backups, backupHeaders = headers)
         }
-        return ChannelJson.decode(bundledLoader())
     }
 
     suspend fun refresh(): List<Channel> {

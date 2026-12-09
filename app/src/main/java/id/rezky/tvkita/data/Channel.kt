@@ -9,6 +9,8 @@ data class Channel(
     val group: String,
     val logo: String = "",
     val url: String,
+    val headers: Map<String, String> = emptyMap(),
     val backups: List<String> = emptyList(),
+    val backupHeaders: Map<String, Map<String, String>> = emptyMap(),
     val aliases: List<String> = emptyList()
 )

@@ -36,9 +36,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.media3.ui.PlayerView
 import id.rezky.tvkita.data.Channel
 import id.rezky.tvkita.player.ChannelPlayer
+import id.rezky.tvkita.player.PlayStream
 
 @Composable
 fun PlayerScreen(
@@ -55,13 +59,35 @@ fun PlayerScreen(
     }
 
     val focusRequester = remember { FocusRequester() }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var wasPlaying by remember { mutableStateOf(false) }
 
     DisposableEffect(Unit) {
         onDispose { channelPlayer.release() }
     }
 
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_STOP -> {
+                    wasPlaying = channelPlayer.exoPlayer.isPlaying
+                    channelPlayer.exoPlayer.pause()
+                }
+                Lifecycle.Event.ON_START -> {
+                    if (wasPlaying) {
+                        channelPlayer.exoPlayer.play()
+                        wasPlaying = false
+                    }
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     LaunchedEffect(channel.id) {
-        channelPlayer.play(listOf(channel.url) + channel.backups)
+        channelPlayer.play(channel.playStreams())
         runCatching { focusRequester.requestFocus() }
     }
 
@@ -93,6 +119,7 @@ fun PlayerScreen(
                 PlayerView(ctx).apply {
                     player = channelPlayer.exoPlayer
                     useController = false
+                    keepScreenOn = true
                     setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING)
                 }
             },
@@ -157,3 +184,7 @@ private fun changeChannel(
     val next = allChannels[(base + step + allChannels.size) % allChannels.size]
     if (next.id != current.id) onChannelChange(next)
 }
+
+private fun Channel.playStreams(): List<PlayStream> =
+    listOf(PlayStream(url, headers)) +
+        backups.map { backup -> PlayStream(backup, backupHeaders[backup].orEmpty()) }

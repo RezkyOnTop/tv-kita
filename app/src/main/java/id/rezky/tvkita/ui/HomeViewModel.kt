@@ -17,6 +17,7 @@ data class ChannelSection(
 
 data class HomeUiState(
     val sections: List<ChannelSection> = emptyList(),
+    val favorites: Set<String> = emptySet(),
     val refreshing: Boolean = false,
     val message: String? = null
 )
@@ -71,6 +72,6 @@ class HomeViewModel(
                 add(ChannelSection(group, list))
             }
         }
-        _state.update { it.copy(sections = sections) }
+        _state.update { it.copy(sections = sections, favorites = favoriteIds) }
     }
 }

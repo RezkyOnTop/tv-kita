@@ -5,7 +5,7 @@ object ChannelName {
     private val dropTokens = setOf(
         "hd", "sd", "fhd", "uhd", "4k", "8k",
         "1080p", "1080i", "720p", "720i", "576p", "576i", "480p", "360p", "240p",
-        "indonesia", "geo", "blocked"
+        "geo", "blocked"
     )
 
     fun normalize(raw: String): String {
@@ -22,14 +22,8 @@ object ChannelName {
         val remoteNorm = normalize(remote.name)
         if (remoteNorm.isBlank()) return false
 
-        val keys = (channel.aliases + channel.name)
+        return (channel.aliases + channel.name)
             .map(::normalize)
-            .filter { it.isNotBlank() }
-
-        return keys.any { key ->
-            remoteNorm == key ||
-                remoteNorm.startsWith("$key ") ||
-                key.startsWith("$remoteNorm ")
-        }
+            .any { key -> key.isNotBlank() && key == remoteNorm }
     }
 }

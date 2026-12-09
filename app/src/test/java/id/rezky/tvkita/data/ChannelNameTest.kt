@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class ChannelNameTest {
 
@@ -46,5 +47,38 @@ class ChannelNameTest {
     fun `matches using the channel name when no alias is set`() {
         val metro = channel("metro", "Metro TV")
         assertTrue(ChannelName.matches(metro, remote("Metro TV (Indonesia)")))
+    }
+
+    @Test
+    fun `keeps country when it is part of the brand`() {
+        assertEquals("cnn indonesia", ChannelName.normalize("CNN Indonesia HD"))
+        assertEquals("cnbc indonesia", ChannelName.normalize("CNBC Indonesia"))
+        assertEquals("tvri nasional", ChannelName.normalize("TVRI Nasional (1080p)"))
+    }
+
+    @Test
+    fun `shipped aliases do not cross-match regional or foreign channels`() {
+        val file = listOf(
+            File("src/main/assets/channels.json"),
+            File("app/src/main/assets/channels.json")
+        ).first { it.exists() }
+        val channels = ChannelJson.decode(file.readText())
+
+        fun ch(id: String) = channels.first { it.id == id }
+
+        assertTrue(ChannelName.matches(ch("rcti"), remote("RCTI HD (1080p)")))
+        assertTrue(ChannelName.matches(ch("tvri"), remote("TVRI Nasional (1080p)")))
+        assertTrue(ChannelName.matches(ch("tvri-jabar"), remote("TVRI Jawa Barat (720p)")))
+        assertTrue(ChannelName.matches(ch("tvriworld"), remote("TVRI World")))
+        assertTrue(ChannelName.matches(ch("cnnindonesia"), remote("CNN Indonesia HD")))
+        assertTrue(ChannelName.matches(ch("cnbcindonesia"), remote("CNBC Indonesia")))
+
+        assertFalse(ChannelName.matches(ch("tvri"), remote("TVRI Jawa Barat")))
+        assertFalse(ChannelName.matches(ch("tvri"), remote("TVRI Aceh")))
+        assertFalse(ChannelName.matches(ch("tvri"), remote("TVRI Sport")))
+        assertFalse(ChannelName.matches(ch("tvri-jabar"), remote("TVRI Nasional")))
+        assertFalse(ChannelName.matches(ch("cnnindonesia"), remote("CNN Headlines")))
+        assertFalse(ChannelName.matches(ch("cnnindonesia"), remote("CNN News 18")))
+        assertFalse(ChannelName.matches(ch("cnbcindonesia"), remote("CNBC Asia")))
     }
 }

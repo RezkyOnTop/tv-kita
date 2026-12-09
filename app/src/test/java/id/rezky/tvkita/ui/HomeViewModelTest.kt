@@ -63,11 +63,13 @@ class HomeViewModelTest {
         val withFavorite = vm.state.value.sections
         assertEquals("Favorit", withFavorite.first().title)
         assertEquals(listOf("RCTI"), withFavorite.first().channels.map { it.name })
+        assertTrue("rcti" in vm.state.value.favorites)
 
         vm.toggleFavorite("rcti")
         advanceUntilIdle()
 
         assertEquals(listOf("TV Nasional", "TVRI Daerah"), vm.state.value.sections.map { it.title })
+        assertFalse("rcti" in vm.state.value.favorites)
     }
 
     @Test

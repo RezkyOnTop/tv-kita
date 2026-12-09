@@ -51,4 +51,24 @@ class M3uParserTest {
 
         assertEquals(0, M3uParser.parse(text).size)
     }
+
+    @Test
+    fun `captures user agent and referrer from attributes and vlc options`() {
+        val text = """
+            #EXTM3U
+            #EXTINF:-1 http-user-agent="AttrAgent" http-referrer="https://attr.example/",Dens TV
+            #EXTVLCOPT:http-user-agent=VlcAgent
+            https://example.com/dens.m3u8
+            #EXTINF:-1 http-user-agent="AttrAgent2",Dens TV 2
+            #EXTVLCOPT:http-referrer=https://vlc.example/
+            https://example.com/dens2.m3u8
+        """.trimIndent()
+
+        val result = M3uParser.parse(text)
+
+        assertEquals("VlcAgent", result[0].headers["User-Agent"])
+        assertEquals("https://attr.example/", result[0].headers["Referer"])
+        assertEquals("AttrAgent2", result[1].headers["User-Agent"])
+        assertEquals("https://vlc.example/", result[1].headers["Referer"])
+    }
 }

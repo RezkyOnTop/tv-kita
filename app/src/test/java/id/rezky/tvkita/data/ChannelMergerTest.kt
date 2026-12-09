@@ -15,11 +15,16 @@ class ChannelMergerTest {
         aliases = aliases.toList()
     )
 
-    private fun remote(name: String, url: String) = RemoteChannel(
+    private fun remote(
+        name: String,
+        url: String,
+        headers: Map<String, String> = emptyMap()
+    ) = RemoteChannel(
         name = name,
         group = "General",
         logo = "",
-        url = url
+        url = url,
+        headers = headers
     )
 
     @Test
@@ -81,5 +86,41 @@ class ChannelMergerTest {
 
         assertEquals(channels, decoded)
         assertTrue(decoded[0].backups.contains("https://remote/rcti.m3u8"))
+    }
+
+    @Test
+    fun `stores headers for discovered backups`() {
+        val base = listOf(channel("rcti", "RCTI", "https://primary/rcti.m3u8", "rcti"))
+        val remotes = listOf(
+            remote(
+                "RCTI HD",
+                "https://remote/rcti.m3u8",
+                mapOf("User-Agent" to "UA", "Referer" to "https://ref/")
+            )
+        )
+
+        val merged = ChannelMerger.merge(base, remotes)
+
+        assertEquals(
+            mapOf("User-Agent" to "UA", "Referer" to "https://ref/"),
+            merged[0].backupHeaders["https://remote/rcti.m3u8"]
+        )
+    }
+
+    @Test
+    fun `prefers newly discovered backups over stale cached ones`() {
+        val stale = (1..5).map { "https://old/$it.m3u8" }
+        val base = listOf(
+            channel("rcti", "RCTI", "https://primary/rcti.m3u8", "rcti")
+                .copy(backups = stale)
+        )
+        val remotes = listOf(remote("RCTI", "https://fresh/rcti.m3u8"))
+
+        val merged = ChannelMerger.merge(base, remotes, maxBackups = 5)
+
+        assertEquals("https://fresh/rcti.m3u8", merged[0].backups.first())
+        assertEquals(5, merged[0].backups.size)
+        assertTrue(merged[0].backups.contains("https://fresh/rcti.m3u8"))
+        assertFalse(merged[0].backups.contains("https://old/5.m3u8"))
     }
 }

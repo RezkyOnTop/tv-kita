@@ -26,9 +26,16 @@ class ChannelRepositoryTest {
     """.trimIndent()
 
     @Test
-    fun `loadInitial prefers the cache when present`() = runBlocking {
+    fun `loadInitial keeps bundled identity and primary but takes cached backups`() = runBlocking {
         val cachedJson = ChannelJson.encode(
-            listOf(channel("sctv", "SCTV", "https://cached/sctv.m3u8"))
+            listOf(
+                channel("rcti", "RCTI Lama", "https://old/rcti.m3u8").copy(
+                    backups = listOf("https://old/backup.m3u8"),
+                    backupHeaders = mapOf(
+                        "https://old/backup.m3u8" to mapOf("User-Agent" to "UA")
+                    )
+                )
+            )
         )
         val repo = ChannelRepository(
             bundledLoader = { bundledJson },
@@ -37,10 +44,15 @@ class ChannelRepositoryTest {
             fetcher = { "" }
         )
 
-        val channels = repo.loadInitial()
+        val channel = repo.loadInitial().single()
 
-        assertEquals("SCTV", channels.single().name)
-        assertEquals("https://cached/sctv.m3u8", channels.single().url)
+        assertEquals("RCTI", channel.name)
+        assertEquals("https://bundled/rcti.m3u8", channel.url)
+        assertEquals(listOf("https://old/backup.m3u8"), channel.backups)
+        assertEquals(
+            mapOf("User-Agent" to "UA"),
+            channel.backupHeaders["https://old/backup.m3u8"]
+        )
     }
 
     @Test
