@@ -1,10 +1,29 @@
-.tools/
+# Gradle
 .gradle/
 build/
 app/build/
+.tools/
+.kotlin/
+
+# Android
 local.properties
+captures/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# IDE
 .idea/
 *.iml
-.kotlin/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent workspace and personal config
 .superpowers/
-*.zip
+soul.md

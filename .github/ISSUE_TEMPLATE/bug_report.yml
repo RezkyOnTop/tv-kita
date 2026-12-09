@@ -1,0 +1,71 @@
+name: Laporan bug
+description: Laporkan crash, stream yang tidak jalan, atau masalah tampilan.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih sudah melapor. Isi bagian yang relevan. Untuk masalah channel mati, sebutkan nama channel dan waktu kejadian.
+
+  - type: input
+    id: device
+    attributes:
+      label: Perangkat
+      description: Model STB atau TV, misalnya C98.
+      placeholder: C98
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: Versi Android
+      placeholder: "13"
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Versi TV Kita
+      description: Terlihat di layar Pengaturan.
+      placeholder: "1.0.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah reproduksi
+      description: Apa yang dilakukan sebelum masalah muncul.
+      placeholder: |
+        1. Buka aplikasi
+        2. Pilih channel RCTI
+        3. Tunggu 10 detik
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Hasil yang diharapkan
+    validations:
+      required: true
+
+  - type: textarea
+    id: logcat
+    attributes:
+      label: Logcat (opsional)
+      description: Jalankan `adb logcat -d > logcat.txt`, lalu tempel bagian error atau unggah filenya.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pemeriksaan
+      options:
+        - label: Saya sudah mencoba membuka ulang aplikasi.
+          required: false
+        - label: Saya memakai versi terbaru dari repo ini.
+          required: false
