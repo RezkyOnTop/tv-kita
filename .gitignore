@@ -1,0 +1,10 @@
+.tools/
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+.superpowers/
+*.zip
