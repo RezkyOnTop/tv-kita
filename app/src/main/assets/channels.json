@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "channels": [
+    { "id": "rcti", "name": "RCTI", "group": "TV Nasional", "logo": "", "url": "https://astatv.karaa.web.id/api/s/6.m3u8", "backups": [], "aliases": ["rcti"] },
+    { "id": "mnctv", "name": "MNCTV", "group": "TV Nasional", "logo": "", "url": "https://astatv.karaa.web.id/api/s/9.m3u8", "backups": [], "aliases": ["mnctv", "mnc tv"] },
+    { "id": "gtv", "name": "GTV", "group": "TV Nasional", "logo": "", "url": "https://astatv.karaa.web.id/api/s/10.m3u8", "backups": [], "aliases": ["gtv", "global tv"] },
+    { "id": "inews", "name": "iNews", "group": "TV Nasional", "logo": "", "url": "https://cdn.pishow.tv/ott/live/411/master.m3u8", "backups": [], "aliases": ["inews", "inews tv"] },
+    { "id": "sctv", "name": "SCTV", "group": "TV Nasional", "logo": "", "url": "https://astatv.karaa.web.id/api/s/871.m3u8", "backups": [], "aliases": ["sctv"] },
+    { "id": "indosiar", "name": "Indosiar", "group": "TV Nasional", "logo": "", "url": "https://astatv.karaa.web.id/api/s/1053.m3u8", "backups": [], "aliases": ["indosiar"] },
+    { "id": "moji", "name": "Moji", "group": "TV Nasional", "logo": "", "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/01.m3u8", "backups": [], "aliases": ["moji"] },
+    { "id": "transtv", "name": "Trans TV", "group": "TV Nasional", "logo": "", "url": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8", "backups": [], "aliases": ["trans tv", "transtv"] },
+    { "id": "trans7", "name": "Trans7", "group": "TV Nasional", "logo": "", "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8", "backups": [], "aliases": ["trans7", "trans 7"] },
+    { "id": "tvone", "name": "tvOne", "group": "TV Nasional", "logo": "", "url": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8", "backups": [], "aliases": ["tvone", "tv one"] },
+    { "id": "metrotv", "name": "Metro TV", "group": "TV Nasional", "logo": "", "url": "https://edge.medcom.id/live-edge/smil:metro.smil/playlist.m3u8", "backups": [], "aliases": ["metro tv", "metro"] },
+    { "id": "kompastv", "name": "Kompas TV", "group": "TV Nasional", "logo": "", "url": "https://op-flashcon-digdayahd-1.dens.tv/s/s104/index.m3u8", "backups": [], "aliases": ["kompas tv", "kompas"] },
+    { "id": "cnnindonesia", "name": "CNN Indonesia", "group": "TV Nasional", "logo": "", "url": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8", "backups": [], "aliases": ["cnn indonesia", "cnn"] },
+    { "id": "cnbcindonesia", "name": "CNBC Indonesia", "group": "TV Nasional", "logo": "", "url": "https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8", "backups": [], "aliases": ["cnbc indonesia", "cnbc"] },
+    { "id": "tvri", "name": "TVRI Nasional", "group": "TV Nasional", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8", "backups": [], "aliases": ["tvri nasional", "tvri"] },
+    { "id": "tvriworld", "name": "TVRI World", "group": "TV Nasional", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8", "backups": [], "aliases": ["tvri world"] },
+    { "id": "btv", "name": "BTV", "group": "TV Nasional", "logo": "", "url": "https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8", "backups": [], "aliases": ["btv"] },
+    { "id": "garudatv", "name": "Garuda TV", "group": "TV Nasional", "logo": "", "url": "https://hgmtv.com:19360/garudatvlivestreaming/garudatvlivestreaming.m3u8", "backups": [], "aliases": ["garuda tv", "garuda"] },
+    { "id": "daaitv", "name": "DAAI TV", "group": "TV Nasional", "logo": "", "url": "https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8", "backups": [], "aliases": ["daai tv", "daai"] },
+
+    { "id": "tvri-dki", "name": "TVRI DKI Jakarta", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8", "backups": [], "aliases": ["tvri dki", "tvri jakarta"] },
+    { "id": "tvri-jabar", "name": "TVRI Jawa Barat", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Jabar/hls/Jabar.m3u8", "backups": [], "aliases": ["tvri jawa barat", "tvri jabar"] },
+    { "id": "tvri-jateng", "name": "TVRI Jawa Tengah", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Jateng/hls/Jateng.m3u8", "backups": [], "aliases": ["tvri jawa tengah", "tvri jateng"] },
+    { "id": "tvri-jatim", "name": "TVRI Jawa Timur", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Jatim/hls/Jatim.m3u8", "backups": [], "aliases": ["tvri jawa timur", "tvri jatim"] },
+    { "id": "tvri-jogja", "name": "TVRI Yogyakarta", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Jogjakarta/hls/Jogjakarta.m3u8", "backups": [], "aliases": ["tvri yogyakarta", "tvri jogja"] },
+    { "id": "tvri-sumut", "name": "TVRI Sumatera Utara", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Sumut/hls/Sumut.m3u8", "backups": [], "aliases": ["tvri sumatera utara", "tvri sumut"] },
+    { "id": "tvri-sumsel", "name": "TVRI Sumatera Selatan", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Sumsel/hls/Sumsel.m3u8", "backups": [], "aliases": ["tvri sumatera selatan", "tvri sumsel"] },
+    { "id": "tvri-sulsel", "name": "TVRI Sulawesi Selatan", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Sulsel/hls/Sulsel.m3u8", "backups": [], "aliases": ["tvri sulawesi selatan", "tvri sulsel"] },
+    { "id": "tvri-bali", "name": "TVRI Bali", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Bali/hls/Bali.m3u8", "backups": [], "aliases": ["tvri bali"] },
+    { "id": "tvri-kaltim", "name": "TVRI Kalimantan Timur", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Kaltim/hls/Kaltim.m3u8", "backups": [], "aliases": ["tvri kalimantan timur", "tvri kaltim"] },
+    { "id": "tvri-papua", "name": "TVRI Papua", "group": "TVRI Daerah", "logo": "", "url": "https://ott-balancer.tvri.go.id/live/eds/Papua/hls/Papua.m3u8", "backups": [], "aliases": ["tvri papua"] }
+  ]
+}
