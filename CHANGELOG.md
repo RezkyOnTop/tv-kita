@@ -14,6 +14,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [S
 
 ### Changed
 
+- Tampilan beranda, pengaturan, dan pemutar diperbarui: kartu channel lebih ringkas, fokus D-pad lebih jelas, dan petunjuk tombol lebih mudah dibaca di 720p.
 - Build release memakai R8 dan resource shrinking.
 - Repo dilengkapi README, panduan kontribusi, CI, dan dokumentasi arsitektur.
 
