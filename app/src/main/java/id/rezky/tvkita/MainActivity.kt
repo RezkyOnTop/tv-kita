@@ -21,6 +21,7 @@ import id.rezky.tvkita.data.FavoritesStore
 import id.rezky.tvkita.ui.HomeScreen
 import id.rezky.tvkita.ui.HomeViewModel
 import id.rezky.tvkita.ui.PlayerScreen
+import id.rezky.tvkita.ui.SettingsScreen
 import id.rezky.tvkita.ui.theme.TvKitaTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -69,6 +70,7 @@ private fun TvKitaRoot() {
     val state by homeViewModel.state.collectAsStateWithLifecycle()
 
     var selected by remember { mutableStateOf<Channel?>(null) }
+    var showSettings by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         homeViewModel.refresh()
@@ -76,12 +78,20 @@ private fun TvKitaRoot() {
 
     val current = selected
     if (current == null) {
-        HomeScreen(
-            state = state,
-            onChannelClick = { selected = it },
-            onToggleFavorite = homeViewModel::toggleFavorite,
-            onSettings = { }
-        )
+        if (showSettings) {
+            SettingsScreen(
+                state = state,
+                onRefresh = homeViewModel::refresh,
+                onBack = { showSettings = false }
+            )
+        } else {
+            HomeScreen(
+                state = state,
+                onChannelClick = { selected = it },
+                onToggleFavorite = homeViewModel::toggleFavorite,
+                onSettings = { showSettings = true }
+            )
+        }
     } else {
         val allChannels = remember(state.sections) {
             state.sections.flatMap { it.channels }.distinctBy { it.id }
