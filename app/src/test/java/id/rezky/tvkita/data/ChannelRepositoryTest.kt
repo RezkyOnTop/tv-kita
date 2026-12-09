@@ -71,6 +71,22 @@ class ChannelRepositoryTest {
     }
 
     @Test
+    fun `refresh parses and caches off the caller thread`() = runBlocking {
+        var cacheThread = ""
+        val repo = ChannelRepository(
+            bundledLoader = { bundledJson },
+            cacheGet = { null },
+            cachePut = { cacheThread = Thread.currentThread().name },
+            fetcher = { m3u("RCTI HD", "https://remote/rcti.m3u8") },
+            refreshUrls = listOf("https://source/one.m3u")
+        )
+
+        repo.refresh()
+
+        assertTrue("cache should run on a compute thread", cacheThread.contains("DefaultDispatcher"))
+    }
+
+    @Test
     fun `refresh merges remote urls, caches the result and survives one failed fetch`() = runBlocking {
         var cached: String? = null
         val repo = ChannelRepository(

@@ -1,5 +1,8 @@
 package id.rezky.tvkita.data
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
 class ChannelRepository(
     private val bundledLoader: () -> String,
     private val cacheGet: () -> String?,
@@ -8,15 +11,15 @@ class ChannelRepository(
     private val refreshUrls: List<String> = DEFAULT_REFRESH_URLS
 ) {
 
-    suspend fun loadInitial(): List<Channel> {
+    suspend fun loadInitial(): List<Channel> = withContext(Dispatchers.Default) {
         val bundled = runCatching { ChannelJson.decode(bundledLoader()) }.getOrNull()
         val cached = cacheGet()?.let { runCatching { ChannelJson.decode(it) }.getOrNull() }
 
-        if (bundled.isNullOrEmpty()) return cached.orEmpty()
-        if (cached.isNullOrEmpty()) return bundled
+        if (bundled.isNullOrEmpty()) return@withContext cached.orEmpty()
+        if (cached.isNullOrEmpty()) return@withContext bundled
 
         val cachedById = cached.associateBy { it.id }
-        return bundled.map { base ->
+        bundled.map { base ->
             val old = cachedById[base.id] ?: return@map base
             val backups = old.backups.filter { it != base.url }.distinct()
             val headers = old.backupHeaders.filterKeys { it in backups }
@@ -24,7 +27,7 @@ class ChannelRepository(
         }
     }
 
-    suspend fun refresh(): List<Channel> {
+    suspend fun refresh(): List<Channel> = withContext(Dispatchers.Default) {
         val base = loadInitial()
 
         val remotes = refreshUrls.flatMap { url ->
@@ -34,7 +37,7 @@ class ChannelRepository(
 
         val merged = ChannelMerger.merge(base, remotes)
         cachePut(ChannelJson.encode(merged))
-        return merged
+        merged
     }
 
     companion object {
