@@ -89,7 +89,8 @@ private fun TvKitaRoot() {
                 state = state,
                 onChannelClick = { selected = it },
                 onToggleFavorite = homeViewModel::toggleFavorite,
-                onSettings = { showSettings = true }
+                onSettings = { showSettings = true },
+                onRefresh = homeViewModel::refresh
             )
         }
     } else {
