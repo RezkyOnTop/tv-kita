@@ -4,23 +4,13 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,6 +20,7 @@ import id.rezky.tvkita.data.ChannelRepository
 import id.rezky.tvkita.data.FavoritesStore
 import id.rezky.tvkita.ui.HomeScreen
 import id.rezky.tvkita.ui.HomeViewModel
+import id.rezky.tvkita.ui.PlayerScreen
 import id.rezky.tvkita.ui.theme.TvKitaTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -92,19 +83,15 @@ private fun TvKitaRoot() {
             onSettings = { }
         )
     } else {
-        BackHandler { selected = null }
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color.Black),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "Memutar ${current.name}",
-                color = MaterialTheme.colorScheme.onBackground,
-                fontSize = 24.sp
-            )
+        val allChannels = remember(state.sections) {
+            state.sections.flatMap { it.channels }.distinctBy { it.id }
         }
+        PlayerScreen(
+            channel = current,
+            allChannels = allChannels,
+            onBack = { selected = null },
+            onChannelChange = { selected = it }
+        )
     }
 }
 
